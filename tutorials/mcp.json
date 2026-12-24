@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "textnib": {
+      "command": "npx",
+      "args": ["--yes", "https://textnib.com/sdk/textnib-0.8.0.tgz", "mcp", "--lang", "en"]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+.prompt-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 23px;
+  width: 100%;
+  min-height: 100%;
+  background: #fffef8;
+  color: #254f3b;
+  font:
+    600 14px / 1.4 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  container-type: inline-size;
+}
+.prompt-card.midnight {
+  background: #242243;
+  color: #f3efff;
+}
+.prompt-card time {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.prompt-card p {
+  margin: 0;
+  font:
+    500 clamp(17px, 7cqw, 24px) / 1.32 Georgia,
+    "AppleMyungjo",
+    serif;
+  word-break: keep-all;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.prompt-card p:lang(ko) {
+  line-height: 1.45;
+}
+.prompt-card span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+@media (max-height: 230px) {
+  .prompt-card {
+    gap: 10px;
+    padding: 18px 23px;
+  }
+  .prompt-card p {
+    font-size: min(6cqw, 21px);
+  }
+}

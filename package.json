@@ -1,0 +1,15 @@
+{
+  "name": "textnib-examples",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Three offline TextNib examples and hands-on Node.js, Python and MCP tutorials",
+  "type": "module",
+  "scripts": {
+    "journal": "node tutorials/journal.mjs",
+    "mcp": "node tutorials/mcp.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

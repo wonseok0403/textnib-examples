@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="light">
+    <title>TextNib • A page a day</title>
+    <link rel="icon" href="assets/icon.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/widget.css">
+    <script defer src="assets/samples.js"></script>
+    <script defer src="assets/widget.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="#journal"><img width="30" height="30" src="assets/icon.svg" alt="">TextNib</a>
+      <nav aria-label="Examples" id="nav">
+        <a href="#journal" data-ko="일기">Journal</a>
+        <a href="#quotes" data-ko="명언">Quotes</a>
+        <a href="#widget" data-ko="데일리 위젯">Daily widget</a>
+      </nav>
+      <button type="button" id="language" lang="ko">한국어</button>
+    </header>
+    <noscript>Enable JavaScript to open the examples. 예제를 보려면 자바스크립트를 켜 주세요.</noscript>
+    <main>
+      <section id="view-journal" class="spread" aria-labelledby="question">
+        <div class="cover">
+          <label class="date"><time id="date"></time><span aria-hidden="true">⌄</span>
+            <input id="calendar" type="date" aria-label="Journal date">
+          </label>
+          <span class="legend" data-ko="오늘의 한 페이지">A page a day</span>
+        </div>
+        <div class="page">
+          <div class="eyebrow"><span data-ko="오늘의 질문">Today's prompt</span><span id="index"></span></div>
+          <h1 id="question" aria-live="polite">A page a day</h1>
+          <label for="entry" class="sr" data-ko="나의 기록">My journal entry</label>
+          <textarea id="entry" rows="4" maxlength="2000" spellcheck="false" autocomplete="off"></textarea>
+          <div class="actions">
+            <button type="button" class="plain" id="next">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg>
+              <span data-ko="다른 질문">Next prompt</span>
+            </button>
+            <button type="button" class="primary" id="save" data-ko="저장하기" disabled>Save entry</button>
+          </div>
+          <div class="notice">
+            <span role="status" id="journalStatus"></span>
+            <button type="button" class="under" id="erase" data-ko="삭제" hidden>Delete</button>
+          </div>
+        </div>
+      </section>
+      <section id="view-quotes" class="quotes" aria-labelledby="quoteTitle" hidden>
+        <div class="eyebrow"><h1 id="quoteTitle" data-ko="오늘 읽는 한 문장">A line to keep</h1><span id="position"></span></div>
+        <figure aria-live="polite">
+          <blockquote id="words"></blockquote>
+          <figcaption id="author"></figcaption>
+        </figure>
+        <div class="actions">
+          <button type="button" class="light" id="copyQuote" data-ko="출처와 함께 복사">Copy with author</button>
+          <button type="button" class="light" id="nextQuote"><span data-ko="다음 문장">Next quote</span><span aria-hidden="true">→</span></button>
+        </div>
+        <span id="quoteStatus" role="status"></span>
+      </section>
+      <section id="view-widget" class="spread" aria-labelledby="widgetTitle" hidden>
+        <div class="preview">
+          <div id="card" class="prompt-card" aria-live="polite">
+            <time></time><p></p><span><img src="assets/icon.svg" width="18" height="18" alt="">TextNib</span>
+          </div>
+        </div>
+        <div class="page">
+          <div class="eyebrow" data-ko="데일리 위젯">Daily widget</div>
+          <h1 id="widgetTitle" data-ko="매일 새로운 질문 한 줄">A new question each day</h1>
+          <div class="choices" id="days">
+            <button type="button" data-ko="오늘">Today</button>
+            <button type="button" data-ko="내일">Tomorrow</button>
+            <button type="button" data-ko="모레">In two days</button>
+          </div>
+          <div class="choices" id="themes">
+            <button type="button" data-ko="종이">Paper</button>
+            <button type="button" data-ko="밤하늘">Midnight</button>
+          </div>
+          <p data-ko="이 예제를 호스팅한 폴더에 아래 코드를 넣으세요. 날짜는 방문자의 기기를 기준으로 자동 변경됩니다.">Embed this in a page next to embed.html. The date follows the visitor’s clock.</p>
+          <textarea id="snippet" readonly rows="4" spellcheck="false" aria-label="HTML"></textarea>
+          <div class="actions">
+            <span role="status" id="widgetStatus"></span>
+            <button type="button" class="primary" id="copyWidget" data-ko="코드 복사">Copy HTML</button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span data-ko="TextNib 공개 예제 · 키 없이 체험">TextNib samples · No key required</span>
+        <a id="guide" target="_blank" rel="noopener noreferrer" href="https://textnib.com/catalog/journal?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tn_developers_en&amp;utm_content=catalog_a">Try the API ↗</a>
+      </footer>
+    </main>
+    <dialog id="confirm">
+      <form method="dialog">
+        <p data-ko="이 기기에 저장한 기록을 삭제할까요?">Delete this entry from this device?</p>
+        <div class="actions">
+          <button type="submit" class="plain" value="cancel" autofocus data-ko="취소">Cancel</button>
+          <button type="submit" class="primary" value="erase" data-ko="기록 삭제">Delete entry</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
