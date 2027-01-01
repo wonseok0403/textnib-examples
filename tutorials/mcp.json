@@ -2,7 +2,7 @@
   "mcpServers": {
     "textnib": {
       "command": "npx",
-      "args": ["--yes", "https://textnib.com/sdk/textnib-0.9.0.tgz", "mcp", "--lang", "en"]
+      "args": ["--yes", "@textnib/sdk@0.9.0", "mcp", "--lang", "en"]
     }
   }
 }

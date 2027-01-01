@@ -7,7 +7,7 @@ When an assistant builds an empty state, a sample from the SDK lets it see the r
 From the repository root, install the SDK with Node.js 20 or later. After installation you can disconnect from the network.
 
 ```sh
-npm install --no-save --ignore-scripts https://textnib.com/sdk/textnib-0.9.0.tgz
+npm install --no-save --ignore-scripts @textnib/sdk@0.9.0
 node tutorials/mcp.mjs
 node tutorials/mcp.mjs --ko
 ```
@@ -23,7 +23,7 @@ For a client that supports `mcpServers`, merge just the `textnib` entry from [mc
   "mcpServers": {
     "textnib": {
       "command": "npx",
-      "args": ["--yes", "https://textnib.com/sdk/textnib-0.9.0.tgz", "mcp", "--lang", "en"]
+      "args": ["--yes", "@textnib/sdk@0.9.0", "mcp", "--lang", "en"]
     }
   }
 }

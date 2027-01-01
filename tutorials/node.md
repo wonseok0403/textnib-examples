@@ -7,7 +7,7 @@ A journal can offer a prompt before the writer types anything. Fetch the questio
 From the repository root, use Node.js 20 or later and npm.
 
 ```sh
-npm install --no-save --ignore-scripts https://textnib.com/sdk/textnib-0.9.0.tgz
+npm install --no-save --ignore-scripts @textnib/sdk@0.9.0
 node tutorials/journal.mjs
 node tutorials/journal.mjs --ko
 ```

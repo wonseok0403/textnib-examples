@@ -46,6 +46,8 @@ test("browser paths and tutorial links resolve inside the example", () => {
   }
   assert.doesNotMatch(read("assets/app.js"), /TEXTNIB_API_KEY|fetch\s*\(|XMLHttpRequest|sendBeacon/);
   const config = JSON.parse(read("tutorials/mcp.json")).mcpServers.textnib;
+  assert.equal(config.command, "npx");
+  assert.deepEqual(config.args.slice(0, 2), ["--yes", "@textnib/sdk@0.9.0"]);
   assert.deepEqual(config.args.slice(-3), ["mcp", "--lang", "en"]);
   assert.equal(config.env, undefined);
   assert.ok(read("tutorials/mcp.md").includes(read("tutorials/mcp.json").trim()));

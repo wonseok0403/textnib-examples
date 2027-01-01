@@ -27,7 +27,7 @@ Choose an edition in the [scripture catalog](https://textnib.com/catalog/scriptu
 ## Work offline with an SDK or MCP
 
 ```sh
-npm install --no-save --ignore-scripts https://textnib.com/sdk/textnib-0.9.0.tgz
+npm install --no-save --ignore-scripts @textnib/sdk@0.9.0
 npx --no textnib sample scripture --lang id
 node tutorials/mcp.mjs --indonesian-verse
 ```
