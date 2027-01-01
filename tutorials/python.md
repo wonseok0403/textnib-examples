@@ -8,7 +8,7 @@ On macOS or Linux, start in the repository root.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install https://textnib.com/sdk/textnib-0.8.0-py3-none-any.whl
+.venv/bin/python -m pip install https://textnib.com/sdk/textnib-0.9.0-py3-none-any.whl
 .venv/bin/python tutorials/journal.py
 .venv/bin/python tutorials/journal.py --ko
 ```

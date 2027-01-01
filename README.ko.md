@@ -2,6 +2,18 @@
 
 [English](README.md) · [일기 질문 API 체험하기](https://textnib.com/ko/catalog/journal?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_ko&utm_content=catalog_a)
 
+## 가입 전에 JSON 요청하기
+
+[영어 요한복음 3장 16절](https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16) · [무작위 명언 두 개](https://api.textnib.com/examples/quote?language=en&mode=random&count=2) · [인도네시아어 요한복음 3장 16절](https://api.textnib.com/examples/scripture?language=id&book_id=JHN&chapter=3&verse=16)
+
+위 링크는 프로그램 설치나 키 없이 출처가 포함된 저장 예제를 반환합니다. 예제 폴더에서 `node tutorials/readings.mjs web`을 실행하면 영어 구절 2개가, `node tutorials/readings.mjs author`를 실행하면 제인 오스틴과 윌리엄 셰익스피어의 명언이 나옵니다. [JSON·SDK·MCP 사용 예](tutorials/readings.md)를 확인하세요.
+
+## 마닐라 자정에 바뀌는 오늘의 구절
+
+내려받은 [verse.html](verse.html)에서 시간대를 고르고 오늘과 내일을 비교해 보세요. 이 파일은 영어 구절 세 개를 돌아가며 표시합니다. [HTML·React 예제](tutorials/midnight.md)를 바로 붙여 넣거나 [개인용 무료 위젯](https://textnib.com/ko/widgets?kind=scripture&lang=en&theme=paper&day=0&tz=Asia%2FManila&utm_source=github&utm_medium=referral&utm_campaign=tn_developers_ko&utm_content=widget_a)을 발행하세요. 서버 없이 선택한 시간대의 자정마다 바뀝니다. 사이트에서 저장한 정적 HTML은 카드 한 장으로 고정됩니다.
+
+## 다른 오프라인 예제
+
 [예제 ZIP](https://github.com/wonseok0403/textnib-examples/archive/refs/heads/main.zip)을 내려받아 압축을 풀고 **`index.html`을 열어 보세요.** 설치나 가입, API 키 없이 브라우저에서 세 가지 예제를 실행할 수 있어요.
 
 ![질문을 고르고 기기에 한 줄을 저장하는 일기 예제](assets/journal-preview-ko.jpg)

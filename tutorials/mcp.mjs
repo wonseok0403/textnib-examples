@@ -3,8 +3,9 @@ import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const { values } = parseArgs({ options: { ko: { type: "boolean" } } });
+const { values } = parseArgs({ options: { ko: { type: "boolean" }, "indonesian-verse": { type: "boolean" } } });
 const language = values.ko ? "ko" : "en";
+const selection = values["indonesian-verse"] ? {kind: "scripture",language: "id"} : {kind: "journal",language};
 const cli = fileURLToPath(new URL("../node_modules/@textnib/sdk/cli.mjs", import.meta.url));
 // This example intentionally passes no project credentials or account management flags.
 const server = spawn(process.execPath, [cli, "mcp", "--lang", language], {
@@ -38,11 +39,11 @@ try {
   const { tools } = await call(2, "tools/list", {});
   const name = "textnib_library_sample";
   if (!tools.some((tool) => tool.name === name)) throw new Error("Sample tool unavailable");
-  const reply = await call(3, "tools/call", { name, arguments: { kind: "journal", language } });
+  const reply = await call(3, "tools/call", { name, arguments: selection });
   const sample = JSON.parse(reply.content[0].text);
   const prompt = sample.data?.[0]?.text;
   if (typeof prompt !== "string" || !prompt.trim()) throw new Error("Empty sample");
-  console.log(prompt);
+  console.log(selection.kind === "journal" ? prompt : JSON.stringify(sample.data[0]));
   for (const credit of sample.credits ?? []) console.log(JSON.stringify(credit));
 } finally {
   clearTimeout(timer);

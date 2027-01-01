@@ -1,8 +1,8 @@
 {
   "name": "textnib-examples",
   "private": true,
-  "version": "1.0.0",
-  "description": "Three offline TextNib examples and hands-on Node.js, Python and MCP tutorials",
+  "version": "1.1.0",
+  "description": "Daily verse widgets, JSON examples and hands-on Node.js, Python and MCP tutorials",
   "type": "module",
   "scripts": {
     "journal": "node tutorials/journal.mjs",

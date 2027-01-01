@@ -2,6 +2,18 @@
 
 [한국어](README.ko.md) · [Try the journal API](https://textnib.com/catalog/journal?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_en&utm_content=catalog_a)
 
+## Try a real request
+
+[Get John 3:16 as JSON](https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16) · [Two random quotes](https://api.textnib.com/examples/quote?language=en&mode=random&count=2) · [Yohanes 3:16](https://api.textnib.com/examples/scripture?language=id&book_id=JHN&chapter=3&verse=16)
+
+These GETs return saved examples with source credits. No install, account or key is required. In this repository run `node tutorials/readings.mjs web` for two English verses or `node tutorials/readings.mjs author` for Jane Austen and William Shakespeare. [More JSON, SDK and MCP examples](tutorials/readings.md).
+
+## Add a daily Bible verse at Manila midnight
+
+Open [verse.html](verse.html) locally to switch dates and time zones. This offline file rotates three verses. [Copy HTML or React](tutorials/midnight.md) or [publish a free personal widget](https://textnib.com/widgets?kind=scripture&lang=en&theme=paper&day=0&tz=Asia%2FManila&utm_source=github&utm_medium=referral&utm_campaign=tn_developers_en&utm_content=widget_a) on your own schedule, without a backend.
+
+## More offline examples
+
 Build the first screen of a journal, a quote reader or a daily widget. Download the [example ZIP](https://github.com/wonseok0403/textnib-examples/archive/refs/heads/main.zip), extract it and **open `index.html`**. The three demos work offline. No installation, account or API key is required.
 
 ![The journal example with a prompt and an entry typed on the device](assets/journal-preview.jpg)

@@ -7,7 +7,7 @@ When an assistant builds an empty state, a sample from the SDK lets it see the r
 From the repository root, install the SDK with Node.js 20 or later. After installation you can disconnect from the network.
 
 ```sh
-npm install --no-save --ignore-scripts https://textnib.com/sdk/textnib-0.8.0.tgz
+npm install --no-save --ignore-scripts https://textnib.com/sdk/textnib-0.9.0.tgz
 node tutorials/mcp.mjs
 node tutorials/mcp.mjs --ko
 ```
@@ -23,7 +23,7 @@ For a client that supports `mcpServers`, merge just the `textnib` entry from [mc
   "mcpServers": {
     "textnib": {
       "command": "npx",
-      "args": ["--yes", "https://textnib.com/sdk/textnib-0.8.0.tgz", "mcp", "--lang", "en"]
+      "args": ["--yes", "https://textnib.com/sdk/textnib-0.9.0.tgz", "mcp", "--lang", "en"]
     }
   }
 }
@@ -45,3 +45,8 @@ Inspect the proposed call before approving it.
 For a quote screen, change the kind to `quote` and display `author` beside the text. If the tool is missing, check that the client can find `npx` and that it restarted after the configuration change. The sample itself uses no TextNib quota. Your editor’s own AI service may have separate costs.
 
 [TextNib MCP guide](https://textnib.com/docs/mcp?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_en&utm_content=mcp_guide) · [Back to examples](../README.md)
+
+
+## Try a passage in Bahasa Indonesia
+
+Run `node tutorials/mcp.mjs --indonesian-verse` after installation to print the bundled Yohanes 3:16 passage and its credits. A client can use `textnib_library_sample` with `{"kind":"scripture","language":"id"}`. See [more saved passages and author filters](readings.md) for additional examples.

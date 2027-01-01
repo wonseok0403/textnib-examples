@@ -33,6 +33,8 @@ test("browser paths and tutorial links resolve inside the example", () => {
     "tutorials/node.md",
     "tutorials/python.md",
     "tutorials/mcp.md",
+    "tutorials/midnight.md",
+    "tutorials/readings.md",
   ]) {
     const doc = read(name);
     for (const [, link] of doc.matchAll(/\]\(([^)]+)\)/g)) {
