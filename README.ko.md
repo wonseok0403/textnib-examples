@@ -2,11 +2,19 @@
 
 [English](README.md) · [일기 질문 API 체험하기](https://textnib.com/ko/catalog/journal?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_ko&utm_content=catalog_a)
 
-## 가입 전에 JSON 요청하기
+## 키 없이 성경 한 구절을 JSON으로 받기
+
+```sh
+curl -fsS 'https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16'
+```
+
+World English Bible에서 가져온 저장 예제입니다. `data[0]`의 본문과 `credits[0]`의 출처를 함께 표시하세요. 브라우저에서도 다음 예제를 바로 열 수 있습니다.
 
 [영어 요한복음 3장 16절](https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16) · [무작위 명언 두 개](https://api.textnib.com/examples/quote?language=en&mode=random&count=2) · [인도네시아어 요한복음 3장 16절](https://api.textnib.com/examples/scripture?language=id&book_id=JHN&chapter=3&verse=16)
 
-위 링크는 프로그램 설치나 키 없이 출처가 포함된 저장 예제를 반환합니다. 예제 폴더에서 `node tutorials/readings.mjs web`을 실행하면 영어 구절 2개가, `node tutorials/readings.mjs author`를 실행하면 제인 오스틴과 윌리엄 셰익스피어의 명언이 나옵니다. [JSON·SDK·MCP 사용 예](tutorials/readings.md)를 확인하세요.
+**다른 장절이나 특정 저자의 명언이 필요한가요?** [무료 API 키를 발급받고](https://textnib.com/ko/signup?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_ko) 서버에서 `POST https://api.textnib.com/v1/content`를 호출하세요. 개인 프로젝트는 카드 없이 월 1,000회, 시간당 30회까지 무료입니다.
+
+Node.js가 있다면 저장소를 내려받지 않고도 `npx --yes @textnib/sdk@0.9.0 sample scripture --lang id`로 인도네시아어 구절을 확인할 수 있습니다. 이 예제 폴더에서는 `node tutorials/readings.mjs web`으로 영어 구절 두 개를, `node tutorials/readings.mjs author`로 두 저자의 명언을 출처와 함께 받습니다. [JSON·SDK·MCP 사용 예](tutorials/readings.md)를 확인하세요.
 
 ## 마닐라 자정에 바뀌는 오늘의 구절
 

@@ -26,6 +26,26 @@ test("sample questions have text and every quotation retains its author", () => 
   }
 });
 
+test("both quick starts connect a public example to the correct free account page", () => {
+  const { args } = JSON.parse(read("tutorials/mcp.json")).mcpServers.textnib;
+  for (const lang of ["en", "ko"]) {
+    const intro = read(lang === "en" ? "README.md" : "README.ko.md").split("\n## ")[1];
+    const endpoint = intro.match(/curl -fsS '([^']+)'/)?.[1];
+    assert.equal(endpoint, "https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16");
+    assert.ok(intro.includes(`(${endpoint})`));
+    assert.ok(intro.includes(`npx --yes ${args[1]} sample scripture --lang id`));
+    const signup = new URL(intro.match(/\]\((https:[^)]+\/signup\?[^)]+)\)/)?.[1]);
+    assert.equal(signup.origin, "https://textnib.com");
+    assert.equal(signup.pathname, lang === "en" ? "/signup" : "/ko/signup");
+    assert.deepEqual(Object.fromEntries(signup.searchParams), {
+      utm_source: "github",
+      utm_medium: "referral",
+      utm_campaign: `tn_developers_${lang}`,
+    });
+    assert.ok(intro.includes("POST https://api.textnib.com/v1/content"));
+  }
+});
+
 test("browser paths and tutorial links resolve inside the example", () => {
   for (const name of [
     "README.md",

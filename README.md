@@ -2,11 +2,19 @@
 
 [한국어](README.ko.md) · [Try the journal API](https://textnib.com/catalog/journal?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_en&utm_content=catalog_a)
 
-## Try a real request
+## Get a verse as JSON without a key
+
+```sh
+curl -fsS 'https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16'
+```
+
+This returns a saved example from the World English Bible. Keep `data[0]` and its source in `credits[0]` together. You can also open the JSON in your browser.
 
 [Get John 3:16 as JSON](https://api.textnib.com/examples/scripture?language=en&book_id=JHN&chapter=3&verse=16) · [Two random quotes](https://api.textnib.com/examples/quote?language=en&mode=random&count=2) · [Yohanes 3:16](https://api.textnib.com/examples/scripture?language=id&book_id=JHN&chapter=3&verse=16)
 
-These GETs return saved examples with source credits. No install, account or key is required. In this repository run `node tutorials/readings.mjs web` for two English verses or `node tutorials/readings.mjs author` for Jane Austen and William Shakespeare. [More JSON, SDK and MCP examples](tutorials/readings.md).
+**Need another verse or a specific author?** [Get a free API key](https://textnib.com/signup?utm_source=github&utm_medium=referral&utm_campaign=tn_developers_en) and call `POST https://api.textnib.com/v1/content` from your server. Personal projects get 1,000 calls per month, up to 30 per hour. No card required.
+
+With Node.js, try `npx --yes @textnib/sdk@0.9.0 sample scripture --lang id` without cloning this repository. For two results with sources, run `node tutorials/readings.mjs web` or `node tutorials/readings.mjs author` in this folder. [More JSON, SDK and MCP examples](tutorials/readings.md).
 
 ## Add a daily Bible verse at Manila midnight
 
